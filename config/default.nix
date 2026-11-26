@@ -529,6 +529,7 @@ in
               };
               agent-shell-support.enable = true;
               claude.enable = true;
+              codex.enable = true;
               crit.enable = true;
               cursor.enable = true;
               dirge.enable = true;
@@ -561,6 +562,7 @@ in
             USER = username;
 
             LOCAL_QWEN_APIKEY = "$(security find-internet-password -a local-qwen -D apikey -s modelhub -w 2>/dev/null)";
+            MODELHUB_AWS_BEDROCK_APIKEY = "$(security find-internet-password -a aws-bedrock -D apikey -s modelhub -w 2>/dev/null)";
           };
         };
 
