@@ -561,7 +561,7 @@ in
             # override whatever Kandji Passport may have set with a @datacom.com suffix
             USER = username;
 
-            LOCAL_QWEN_APIKEY = "$(security find-internet-password -a local-qwen -D apikey -s modelhub -w 2>/dev/null)";
+            MODELHUB_QWEN_APIKEY = "$(security find-internet-password -a local-qwen -D apikey -s modelhub -w 2>/dev/null)";
             MODELHUB_AWS_BEDROCK_APIKEY = "$(security find-internet-password -a aws-bedrock -D apikey -s modelhub -w 2>/dev/null)";
           };
         };
