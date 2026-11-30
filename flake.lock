@@ -428,6 +428,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
         "nox": "nox",
+        "smartly-local": "smartly-local",
         "tesujimath-modules": "tesujimath-modules",
         "tesujimath-modules-datacom": "tesujimath-modules-datacom"
       }
@@ -452,6 +453,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "smartly-local": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795741901,
+        "narHash": "sha256-cSMlf865CS38uqFz7CF6jq9fFjmqGBVpZQ2vk5aA38w=",
+        "ref": "nix-module",
+        "rev": "4f3b20724de6e8b3e8ee38c87ffe0b35f8b83ee3",
+        "revCount": 51,
+        "type": "git",
+        "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-smartly-local.git"
+      },
+      "original": {
+        "ref": "nix-module",
+        "type": "git",
+        "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-smartly-local.git"
       }
     },
     "systems": {

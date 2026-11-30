@@ -20,6 +20,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    smartly-local = {
+      # private repo for running Smartly stack locally
+      url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-smartly-local.git?ref=nix-module";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nox = {
       url = "github:madsbv/nix-options-search";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -81,6 +87,7 @@
                 inputs.nix-index-database.homeModules.nix-index
                 inputs.tesujimath-modules.homeManagerModules.default
                 inputs.tesujimath-modules-datacom.homeManagerModules.default
+                inputs.smartly-local.homeManagerModule
                 (pkgs.lib.attrsets.recursiveUpdate (attrs pkgs) {
                   home.sessionVariables.HOME_MANAGER_FLAKE_REF_ATTR = "path:$HOME/home.nix#${name}";
                 })
