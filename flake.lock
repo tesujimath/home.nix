@@ -595,11 +595,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1795728783,
-        "narHash": "sha256-3wlEE6ocOYtRkjjkwY3vSddKiMZIWBzbvi5/gzO0A/s=",
+        "lastModified": 1796336400,
+        "narHash": "sha256-g1/zkAdg0qy7jH6OkmutipaXhNf5hFHffLPhBTI2YpE=",
         "owner": "tesujimath",
         "repo": "home.modules.nix",
-        "rev": "d9d190a355a296ef164d937b8b9f742c5deaa2cf",
+        "rev": "696875b6283e827ab2888d3b6652fc735f71893a",
         "type": "github"
       },
       "original": {
@@ -618,11 +618,11 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1796330508,
-        "narHash": "sha256-Wth09eFqu5zitg8BZmpgRPN3iVDCd8IXe2EZVhwBZK0=",
+        "lastModified": 1796336363,
+        "narHash": "sha256-+Z9uIOvr+PlPTR2rO2uUyLR0eDSZBktbo0ZFR95WfCc=",
         "ref": "refs/heads/main",
-        "rev": "11e306c5c6183c911cdd8d14dd86337a9d3a0d01",
-        "revCount": 15,
+        "rev": "750d0914c63b3a20a8cf975d12166470b3b5eecd",
+        "revCount": 16,
         "type": "git",
         "url": "ssh://git@github.com/tesujimath/home.modules.datacom.nix"
       },

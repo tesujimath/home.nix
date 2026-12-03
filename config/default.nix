@@ -541,7 +541,10 @@ in
 
             docker.enable = true;
 
-            sql.enable = true;
+            sql = {
+              enable = true;
+              dbeaver.enable = true;
+            };
 
           };
 
