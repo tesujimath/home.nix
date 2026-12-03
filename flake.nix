@@ -35,6 +35,13 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    datacom-infra = {
+      # private repo for running Smartly stack locally
+      url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix";
+      # url = "/users/simon.guest/vc/smartly/sandbox-devtools-infra.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:
@@ -91,7 +98,7 @@
                 (pkgs.lib.attrsets.recursiveUpdate (attrs pkgs) {
                   home.sessionVariables.HOME_MANAGER_FLAKE_REF_ATTR = "path:$HOME/home.nix#${name}";
                 })
-              ];
+              ] ++ inputs.datacom-infra.homeManagerModules;
               extraSpecialArgs = {
                 inherit flakePkgs;
               };

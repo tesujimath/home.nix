@@ -488,7 +488,6 @@ in
             "helix"
             "homebrew"
             "mitmproxy"
-            "openvpn"
             "spacehammer"
             "tmux"
             "vmware-fusion-support"
@@ -543,7 +542,12 @@ in
             docker.enable = true;
 
             sql.enable = true;
+
           };
+
+        datacom = {
+          dev-vpn.enable = true;
+        };
 
         home = {
           inherit stateVersion;

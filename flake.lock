@@ -117,6 +117,21 @@
         "type": "github"
       }
     },
+    "datacom-infra": {
+      "locked": {
+        "lastModified": 1796006200,
+        "narHash": "sha256-977UjL4bn7mEn9fBAYxW3hyyA/4qYRalccr4bu5mp0o=",
+        "ref": "refs/heads/main",
+        "rev": "add743316a41707665c00f6d122f88a7622c7c96",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix"
+      }
+    },
     "dirge": {
       "inputs": {
         "nixpkgs": [
@@ -424,6 +439,7 @@
     },
     "root": {
       "inputs": {
+        "datacom-infra": "datacom-infra",
         "home-manager": "home-manager",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
@@ -602,11 +618,11 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1795724802,
-        "narHash": "sha256-/Gt2pEzT6Bfnxf3eCXLe0Evh16+hYbWtc4lqdQz6CNQ=",
+        "lastModified": 1796330508,
+        "narHash": "sha256-Wth09eFqu5zitg8BZmpgRPN3iVDCd8IXe2EZVhwBZK0=",
         "ref": "refs/heads/main",
-        "rev": "72f6cd53f07bc3067e615c4eb809f5e0fb7c8d82",
-        "revCount": 12,
+        "rev": "11e306c5c6183c911cdd8d14dd86337a9d3a0d01",
+        "revCount": 15,
         "type": "git",
         "url": "ssh://git@github.com/tesujimath/home.modules.datacom.nix"
       },
