@@ -550,6 +550,14 @@ in
 
         datacom = {
           dev-vpn.enable = true;
+
+          modelhub = {
+            enable = true;
+            codex.enable = true;
+            dirge.enable = true;
+            pi.enable = true;
+            # goose.enable = true;
+          };
         };
 
         home = {

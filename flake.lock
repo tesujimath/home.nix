@@ -119,11 +119,11 @@
     },
     "datacom-infra": {
       "locked": {
-        "lastModified": 1796006200,
-        "narHash": "sha256-977UjL4bn7mEn9fBAYxW3hyyA/4qYRalccr4bu5mp0o=",
+        "lastModified": 1796352965,
+        "narHash": "sha256-+T3aTje0adByF7fM3lwksZI54iPCr4bYZCn406r5qCg=",
         "ref": "refs/heads/main",
-        "rev": "add743316a41707665c00f6d122f88a7622c7c96",
-        "revCount": 1,
+        "rev": "ffd5afbae23bfe60e708548c7e9fdcd6c0765057",
+        "revCount": 2,
         "type": "git",
         "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix"
       },
@@ -618,11 +618,11 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1796336363,
-        "narHash": "sha256-+Z9uIOvr+PlPTR2rO2uUyLR0eDSZBktbo0ZFR95WfCc=",
+        "lastModified": 1796353034,
+        "narHash": "sha256-V3gvB6zhFEahO+umvw083sNzSXqLEdj1GqyqCbP4OSQ=",
         "ref": "refs/heads/main",
-        "rev": "750d0914c63b3a20a8cf975d12166470b3b5eecd",
-        "revCount": 16,
+        "rev": "b952dcc7c0cc0193945b753e84792f6d18a9aafc",
+        "revCount": 17,
         "type": "git",
         "url": "ssh://git@github.com/tesujimath/home.modules.datacom.nix"
       },
