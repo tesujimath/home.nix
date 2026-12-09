@@ -14,12 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    tesujimath-modules-datacom = {
-      # private repo for Datacom specifics
-      url = "git+ssh://git@github.com/tesujimath/home.modules.datacom.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     smartly-local = {
       # private repo for running Smartly stack locally
       url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-smartly-local.git?ref=nix-module";
@@ -40,7 +34,6 @@
     datacom-infra = {
       # private repo for corporate devtools infrastructure
       url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix";
-      # url = "/users/simon.guest/vc/smartly/sandbox-devtools-infra.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -94,9 +87,9 @@
                 ./modules/local-llms.nix
                 inputs.nix-index-database.homeModules.nix-index
                 inputs.tesujimath-modules.homeManagerModules.default
-                inputs.tesujimath-modules-datacom.homeManagerModules.default
                 inputs.smartly-local.homeManagerModules.default
                 inputs.datacom-infra.homeManagerModules.default
+                inputs.datacom-infra.homeManagerModules.tesujimath
                 (pkgs.lib.attrsets.recursiveUpdate (attrs pkgs) {
                   home.sessionVariables.HOME_MANAGER_FLAKE_REF_ATTR = "path:$HOME/home.nix#${name}";
                 })

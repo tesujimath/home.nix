@@ -22,29 +22,6 @@
         "type": "github"
       }
     },
-    "bash-env-json_2": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "tesujimath-modules-datacom",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1785545097,
-        "narHash": "sha256-zT8Iy1HlzrasOGLvSJL+fUp959t9G4X5esXfAmRIgg0=",
-        "owner": "tesujimath",
-        "repo": "bash-env-json",
-        "rev": "a1e76d1cd2480f717e5d601a00fbcf2ef0c35b45",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tesujimath",
-        "ref": "main",
-        "repo": "bash-env-json",
-        "type": "github"
-      }
-    },
     "bun2nix": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -119,11 +96,11 @@
     },
     "datacom-infra": {
       "locked": {
-        "lastModified": 1796613519,
-        "narHash": "sha256-s0d/zhucF0uXGwVkN/VInRgfBdmMvu4F+F205iz3lmY=",
+        "lastModified": 1796853667,
+        "narHash": "sha256-6S82Q8/hh6kpHy9T3WLQL81ZESKQX56znj8rY667yvc=",
         "ref": "refs/heads/main",
-        "rev": "f77371193457452b865b13f181f910993571f976",
-        "revCount": 4,
+        "rev": "ad0e4ea0967dda2832545da616ac98bc62600e3a",
+        "revCount": 5,
         "type": "git",
         "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix"
       },
@@ -218,24 +195,6 @@
         "type": "github"
       }
     },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": "systems_5"
-      },
-      "locked": {
-        "lastModified": 1726560853,
-        "narHash": "sha256-X6rJYSESBVr3hBoH0WbKE5KvhPU5bloyZ2L4K60/fPQ=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "c1dfcf08411b08f6b8615f7d8971a2bfa81d5e8a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "gitignore": {
       "flake": false,
       "locked": {
@@ -285,27 +244,6 @@
         "owner": "nix-community",
         "repo": "home-manager",
         "rev": "7b4c5ec4bedaf1e062bbc1bcaeddbc6bd242aa1b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "home-manager_3": {
-      "inputs": {
-        "nixpkgs": [
-          "tesujimath-modules-datacom",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1782233665,
-        "narHash": "sha256-h/xOtrByoA/Ak1lWHn0O1lVZz4qWYbwOSLQ8YSwQO0I=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "062581938b4a378a82dfbb294b494808157153a1",
         "type": "github"
       },
       "original": {
@@ -445,8 +383,7 @@
         "nixpkgs": "nixpkgs",
         "nox": "nox",
         "smartly-local": "smartly-local",
-        "tesujimath-modules": "tesujimath-modules",
-        "tesujimath-modules-datacom": "tesujimath-modules-datacom"
+        "tesujimath-modules": "tesujimath-modules"
       }
     },
     "rust-overlay": {
@@ -552,36 +489,6 @@
         "type": "github"
       }
     },
-    "systems_5": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_6": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "tesujimath-modules": {
       "inputs": {
         "bash-env-json": "bash-env-json",
@@ -595,40 +502,17 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1796336400,
-        "narHash": "sha256-g1/zkAdg0qy7jH6OkmutipaXhNf5hFHffLPhBTI2YpE=",
+        "lastModified": 1796764868,
+        "narHash": "sha256-TsPDu7cpRUjRoN+ujVixOLbX2lu4qua+kHZ9GUQWKb4=",
         "owner": "tesujimath",
         "repo": "home.modules.nix",
-        "rev": "696875b6283e827ab2888d3b6652fc735f71893a",
+        "rev": "b38affcbf5aefb08e1e1f31819b3e76308733ea5",
         "type": "github"
       },
       "original": {
         "owner": "tesujimath",
         "repo": "home.modules.nix",
         "type": "github"
-      }
-    },
-    "tesujimath-modules-datacom": {
-      "inputs": {
-        "bash-env-json": "bash-env-json_2",
-        "home-manager": "home-manager_3",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": "systems_6"
-      },
-      "locked": {
-        "lastModified": 1796353034,
-        "narHash": "sha256-V3gvB6zhFEahO+umvw083sNzSXqLEdj1GqyqCbP4OSQ=",
-        "ref": "refs/heads/main",
-        "rev": "b952dcc7c0cc0193945b753e84792f6d18a9aafc",
-        "revCount": 17,
-        "type": "git",
-        "url": "ssh://git@github.com/tesujimath/home.modules.datacom.nix"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@github.com/tesujimath/home.modules.datacom.nix"
       }
     },
     "treefmt-nix": {

@@ -582,10 +582,10 @@ in
         };
 
         programs.fish.functions = {
-          home-manager-switch-with-local-tesujimath-and-datacom-modules.body = ''
+          home-manager-switch-with-local-tesujimath-and-datacom-infra.body = ''
             home-manager-switch \
               --override-input tesujimath-modules (string replace -r '/home\.nix.*' /home.modules.nix $HOME_MANAGER_FLAKE_REF_ATTR) \
-              --override-input tesujimath-modules-datacom (string replace -r '/home\.nix.*' /home.modules.datacom.nix $HOME_MANAGER_FLAKE_REF_ATTR) \
+              --override-input datacom-infra (string replace -r '/home\.nix.*' /vc/smartly/sandbox-devtools-infra.nix $HOME_MANAGER_FLAKE_REF_ATTR) \
               $argv
           '';
         };
