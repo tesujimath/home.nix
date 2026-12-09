@@ -548,6 +548,8 @@ in
 
           };
 
+        smartly-local.enable = true;
+
         datacom = {
           dev-vpn.enable = true;
 

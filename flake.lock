@@ -119,11 +119,11 @@
     },
     "datacom-infra": {
       "locked": {
-        "lastModified": 1796352965,
-        "narHash": "sha256-+T3aTje0adByF7fM3lwksZI54iPCr4bYZCn406r5qCg=",
+        "lastModified": 1796613519,
+        "narHash": "sha256-s0d/zhucF0uXGwVkN/VInRgfBdmMvu4F+F205iz3lmY=",
         "ref": "refs/heads/main",
-        "rev": "ffd5afbae23bfe60e708548c7e9fdcd6c0765057",
-        "revCount": 2,
+        "rev": "f77371193457452b865b13f181f910993571f976",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix"
       },
@@ -478,11 +478,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795741901,
-        "narHash": "sha256-cSMlf865CS38uqFz7CF6jq9fFjmqGBVpZQ2vk5aA38w=",
+        "lastModified": 1796614461,
+        "narHash": "sha256-wQG7dIaRVAoAVGD7QLy3brDvCBofntZdSxKIRhovHzk=",
         "ref": "nix-module",
-        "rev": "4f3b20724de6e8b3e8ee38c87ffe0b35f8b83ee3",
-        "revCount": 51,
+        "rev": "89d48a9057aa7c9394276ed465ca3de56e70b706",
+        "revCount": 53,
         "type": "git",
         "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-smartly-local.git"
       },

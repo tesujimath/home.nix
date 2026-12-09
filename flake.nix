@@ -23,6 +23,7 @@
     smartly-local = {
       # private repo for running Smartly stack locally
       url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-smartly-local.git?ref=nix-module";
+      # url = "/users/simon.guest/vc/smartly/sandbox-smartly-local_nix-module";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -37,7 +38,7 @@
     };
 
     datacom-infra = {
-      # private repo for running Smartly stack locally
+      # private repo for corporate devtools infrastructure
       url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix";
       # url = "/users/simon.guest/vc/smartly/sandbox-devtools-infra.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -94,11 +95,12 @@
                 inputs.nix-index-database.homeModules.nix-index
                 inputs.tesujimath-modules.homeManagerModules.default
                 inputs.tesujimath-modules-datacom.homeManagerModules.default
-                inputs.smartly-local.homeManagerModule
+                inputs.smartly-local.homeManagerModules.default
+                inputs.datacom-infra.homeManagerModules.default
                 (pkgs.lib.attrsets.recursiveUpdate (attrs pkgs) {
                   home.sessionVariables.HOME_MANAGER_FLAKE_REF_ATTR = "path:$HOME/home.nix#${name}";
                 })
-              ] ++ inputs.datacom-infra.homeManagerModules;
+              ];
               extraSpecialArgs = {
                 inherit flakePkgs;
               };
