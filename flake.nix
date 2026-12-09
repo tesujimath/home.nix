@@ -34,7 +34,6 @@
     datacom-infra = {
       # private repo for corporate devtools infrastructure
       url = "git+ssh://datacom@datacom.ghe.com/Datacom-Smartly/sandbox-devtools-infra.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -45,6 +44,14 @@
           configurations = (
             import ./config/default.nix
           );
+
+          extraModules = {
+            sjg-datacom-mac = [
+              inputs.smartly-local.homeManagerModules.default
+              inputs.datacom-infra.homeManagerModules.default
+              inputs.datacom-infra.homeManagerModules.tesujimath
+            ];
+          };
         in
         builtins.mapAttrs
           (name: { system
@@ -87,13 +94,10 @@
                 ./modules/local-llms.nix
                 inputs.nix-index-database.homeModules.nix-index
                 inputs.tesujimath-modules.homeManagerModules.default
-                inputs.smartly-local.homeManagerModules.default
-                inputs.datacom-infra.homeManagerModules.default
-                inputs.datacom-infra.homeManagerModules.tesujimath
                 (pkgs.lib.attrsets.recursiveUpdate (attrs pkgs) {
                   home.sessionVariables.HOME_MANAGER_FLAKE_REF_ATTR = "path:$HOME/home.nix#${name}";
                 })
-              ];
+              ] ++ (extraModules.${name} or [ ]);
               extraSpecialArgs = {
                 inherit flakePkgs;
               };
