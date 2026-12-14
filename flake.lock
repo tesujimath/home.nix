@@ -502,11 +502,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1796764868,
-        "narHash": "sha256-TsPDu7cpRUjRoN+ujVixOLbX2lu4qua+kHZ9GUQWKb4=",
+        "lastModified": 1797278828,
+        "narHash": "sha256-YLJTGSnnouDJVjhGIp491/ldYWlOcYV9nEippvWQoaA=",
         "owner": "tesujimath",
         "repo": "home.modules.nix",
-        "rev": "b38affcbf5aefb08e1e1f31819b3e76308733ea5",
+        "rev": "61b79f9cf027cd2c5a5d7b5e97eddf423ff8bcf9",
         "type": "github"
       },
       "original": {
