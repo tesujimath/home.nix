@@ -572,6 +572,9 @@ in
               handy
             ];
 
+          # oMLX installed by hand 😢 but we need ths path
+          sessionPath = [ "$HOME/.omlx/bin" ];
+
           sessionVariables = {
             # override whatever Kandji Passport may have set with a @datacom.com suffix
             USER = username;
