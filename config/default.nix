@@ -581,6 +581,7 @@ in
 
             MODELHUB_QWEN_APIKEY = "$(security find-internet-password -a local-qwen -D apikey -s modelhub -w 2>/dev/null)";
             MODELHUB_AWS_BEDROCK_APIKEY = "$(security find-internet-password -a aws-bedrock -D apikey -s modelhub -w 2>/dev/null)";
+            LOCALHOST_OMLX_APIKEY = "$(security find-internet-password -a local -D apikey -s LOCALHOST_OMLX_APIKEY -w 2>/dev/null)";
             TF_VAR_state_passphrase = "$(security find-internet-password -a local -D password -s TF_VAR_state_passphrase -w 2>/dev/null)";
           };
         };
