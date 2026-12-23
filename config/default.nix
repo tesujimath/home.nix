@@ -47,41 +47,6 @@ let
 
   commonLanguages = allLanguages // disable [ ];
 
-  fish-functions = {
-    linux = {
-      # add all ssh identities
-      ssh-add-all.body = ''ssh-add ~/.ssh/(ls  ~/.ssh | grep '^id_[a-z0-9-]*$')'';
-    };
-
-    eri = {
-      mosh-eri.body = "mosh --server=/home/agresearch.co.nz/guestsi/.nix-profile/bin/mosh-server $argv";
-      #
-      # AgR eRI
-      # ssh via OpenStack CoreOS
-      ssh-os-core.body = ''openstack server ssh --private $argv[1] -- -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -l core $argv[2..]'';
-
-      ssh-os-rocky.body = ''openstack server ssh --private $argv[1] -- -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -l cloud-user $argv[2..]'';
-
-      # ssh natively CoreOS
-      ssh-core.body = ''ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -l core $argv'';
-
-      # ssh natively Rocky Linux
-      ssh-rocky.body = ''ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -l cloud-user $argv'';
-    };
-
-    slurm = {
-      squeue-me = {
-        body = "squeue --me -o '%.10A %.40j %.4t %.20S %.11M %.11L %.5m %.3c %.12B'";
-      };
-      squeue-all = {
-        body = "squeue -o '%.10A %.25u %.40j %.4t %.20S %.11M %.11L %.5m %.3c %.12B'";
-      };
-      sacct-json = {
-        body = "SLURM_TIME_FORMAT='%Y-%m-%dT%H:%M:%S' sacct --json $argv";
-      };
-    };
-  };
-
   # any profile which uses mosh with kerberos will need this:
   moshWithKerberos = pkgs: (pkgs.mosh.override {
     openssh = pkgs.opensshWithKerberos;
@@ -94,8 +59,6 @@ let
       done
     '';
   });
-
-  wezterm_stable = pkgs: pkgs.callPackage ../modules/wezterm/packages/20240203-110809-5046fc22.nix { };
 in
 {
   # starter profile for third parties,
@@ -139,67 +102,6 @@ in
             # any extra packages you want
           ];
         };
-      };
-    };
-
-  agr =
-    let
-      username = "guestsi";
-      homeDirectory = /home/guestsi;
-      email = "simon.guest@agresearch.co.nz";
-      fullName = "Simon Guest";
-    in
-    {
-      system = "x86_64-linux";
-      attrs = pkgs: {
-        tesujimath = pkgs.lib.attrsets.recursiveUpdate
-          (commonModules // (enable [
-            "web-browser"
-            "wezterm"
-          ]))
-          {
-            user = {
-              inherit email;
-              inherit fullName;
-            };
-
-            defaultShell = "fish";
-            defaultShellPath = "${pkgs.fish}/bin/fish";
-            defaultEditor = "hx";
-
-            languages = commonLanguages;
-
-            bash.profile.reuse-ssh-agent = true;
-
-            web-browser.wsl.use-native-windows = true;
-          };
-
-        home = {
-          inherit stateVersion;
-          inherit username;
-          inherit homeDirectory;
-
-          file = {
-            ".ssh/config".source = ./dotfiles.agr/ssh_config;
-          };
-
-          sessionVariables = {
-            # in this profile I run a Windows terminal, so copy/paste must use terminal
-            FX_NO_MOUSE = "true";
-          };
-
-          packages = with pkgs; [
-            # recently Kerberos was removed from the default openssh package
-            # would be better configured via programs.ssh
-            opensshWithKerberos
-            (moshWithKerberos pkgs)
-          ];
-        };
-
-        programs.fish.functions = fish-functions.linux // fish-functions.eri;
-
-        # wezterm version needs to match what I have installed in Windows, which is latest stable
-        programs.wezterm.package = wezterm_stable pkgs;
       };
     };
 
@@ -253,63 +155,6 @@ in
             GIT_SSH = "/usr/bin/ssh";
           };
         };
-      };
-    };
-
-  agr-eri =
-    let
-      username = "guestsi@agresearch.co.nz";
-      homeDirectory = /home/agresearch.co.nz/guestsi;
-      email = "simon.guest@agresearch.co.nz";
-      fullName = "Simon Guest";
-    in
-    {
-      system = "x86_64-linux";
-      attrs = pkgs: {
-        tesujimath = pkgs.lib.attrsets.recursiveUpdate
-          (commonModules // (enable [
-            "wezterm"
-          ]) // (disable [
-            # also use system git on eRI to avoid ssh cert problem as on legacy HPC
-            "git"
-          ]))
-          {
-            user = {
-              inherit email;
-              inherit fullName;
-            };
-
-            defaultShell = "fish";
-            defaultShellPath = "${pkgs.fish}/bin/fish";
-            defaultEditor = "hx";
-
-            languages = commonLanguages;
-
-            bash.profile = {
-              reuse-ssh-agent = true;
-              conda-root = "/agr/persist/apps/eri_rocky8/software/Miniforge3/24.9.0-0";
-              extra = ''
-                # work-around for ssh-add: No user found with uid:
-                export LD_PRELOAD=/usr/lib64/libnss_sss.so.2
-              '';
-            };
-          };
-
-        home = {
-          inherit stateVersion;
-          inherit username;
-          inherit homeDirectory;
-          packages = [
-            # don't use Nix ssh, but we need mosh for mosh-server
-            (moshWithKerberos pkgs)
-          ];
-          sessionVariables = { };
-        };
-
-        programs.fish.functions = fish-functions.linux // fish-functions.slurm;
-
-        # wezterm version needs to match what I have installed in Windows, which is latest stable
-        programs.wezterm.package = wezterm_stable pkgs;
       };
     };
 
