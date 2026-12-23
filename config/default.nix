@@ -554,12 +554,18 @@ in
           dev-vpn.enable = true;
 
           modelhub = {
-            enable = true;
+            enable = false; # switched off for the Christmas break; see local-llms.omlx
             codex.enable = true;
             dirge.enable = true;
             pi.enable = true;
             # goose.enable = true;
           };
+        };
+
+        local-llms.omlx = {
+          codex.enable = true;
+          dirge.enable = true;
+          pi.enable = true;
         };
 
         home = {
