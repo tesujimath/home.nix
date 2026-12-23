@@ -81,10 +81,6 @@ in
           inherit homeDirectory;
 
           packages = with pkgs; [
-            # recently Kerberos was removed from the default openssh package
-            # would be better configured via programs.ssh
-            opensshWithKerberos
-
             # any extra packages you want
           ];
         };
