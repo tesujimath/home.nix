@@ -288,11 +288,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798062678,
-        "narHash": "sha256-cPfy3AgpKvvR78ZaKjmw84/rm3worCdUlg5qFWpXi90=",
+        "lastModified": 1798064152,
+        "narHash": "sha256-+qNLLWeohb1cDG4Sos20ufCRbl9yf/zAyhzs2vcGt6k=",
         "owner": "tesujimath",
         "repo": "home.modules.nix",
-        "rev": "1f9aecf16891c344459e2456bea761c2df33e28b",
+        "rev": "17492b1185afdbe86bccff2c80c96d3feb2d19fe",
         "type": "github"
       },
       "original": {
