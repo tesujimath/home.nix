@@ -428,8 +428,6 @@ in
             agents = {
               skills.enable = true;
               claude.enable = true;
-              # goose.enable = true;
-              # oh-my-pi.enable = true;
             };
           };
 
@@ -532,9 +530,6 @@ in
               crit.enable = true;
               cursor.enable = true;
               dirge.enable = true;
-              pi.enable = true;
-              # goose.enable = true; # I'm not a fan of its reliance on MCP
-              # oh-my-pi.enable = true; # builds really slowly:
             };
 
             azure-cli.enable = true;
@@ -557,15 +552,12 @@ in
             enable = false; # switched off for the Christmas break; see local-llms.omlx
             codex.enable = true;
             dirge.enable = true;
-            pi.enable = true;
-            # goose.enable = true;
           };
         };
 
         local-llms.omlx = {
           codex.enable = true;
           dirge.enable = true;
-          pi.enable = true;
         };
 
         home = {
