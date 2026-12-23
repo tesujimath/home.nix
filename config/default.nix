@@ -105,59 +105,6 @@ in
       };
     };
 
-  agr-hpc =
-    let
-      username = "guestsi";
-      homeDirectory = /home/guestsi;
-      email = "simon.guest@agresearch.co.nz";
-      fullName = "Simon Guest";
-    in
-    {
-      system = "x86_64-linux";
-      attrs = pkgs: {
-        tesujimath = pkgs.lib.attrsets.recursiveUpdate
-          (commonModules // (disable [
-            # use system git on legacy HPC to avoid ssh cert problem:
-            # inscrutable$ git fetch --all
-            # Fetching origin
-            # fatal: unable to access 'https://github.com/tesujimath/emacs.d.git/': OpenSSL/3.0.13: error:16000069:STORE routines::unregistered scheme
-            # error: could not fetch origin
-            "git"
-          ]))
-          {
-            user = {
-              inherit email;
-              inherit fullName;
-            };
-
-            defaultShell = "fish";
-            defaultShellPath = "${pkgs.fish}/bin/fish";
-            defaultEditor = "hx";
-
-            languages = commonLanguages;
-
-            bash.profile = {
-              reuse-ssh-agent = true;
-              conda-root = "/stash/miniconda3";
-            };
-          };
-        home = {
-          inherit stateVersion;
-          inherit username;
-          inherit homeDirectory;
-          packages = with pkgs; [
-            # recently Kerberos was removed from the default openssh package
-            # would be better configured via programs.ssh
-            opensshWithKerberos
-            (moshWithKerberos pkgs)
-          ];
-          sessionVariables = {
-            GIT_SSH = "/usr/bin/ssh";
-          };
-        };
-      };
-    };
-
   sjg-nixos =
     let
       username = "sjg";
