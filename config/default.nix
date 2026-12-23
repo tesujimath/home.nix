@@ -549,16 +549,12 @@ in
           dev-vpn.enable = true;
 
           modelhub = {
-            enable = false; # switched off for the Christmas break; see local-llms.omlx
+            enable = true;
             codex.enable = true;
-            dirge.enable = true;
           };
         };
 
-        local-llms.omlx = {
-          codex.enable = true;
-          dirge.enable = true;
-        };
+        local-llms.omlx.dirge.enable = true;
 
         home = {
           inherit stateVersion;
