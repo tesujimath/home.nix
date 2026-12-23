@@ -46,19 +46,6 @@ let
   ];
 
   commonLanguages = allLanguages // disable [ ];
-
-  # any profile which uses mosh with kerberos will need this:
-  moshWithKerberos = pkgs: (pkgs.mosh.override {
-    openssh = pkgs.opensshWithKerberos;
-  }).overrideAttrs (attrs: {
-    # The locale setting is for glibc 2.27 compatability, as per this:
-    # https://github.com/NixOS/nixpkgs/issues/38991
-    postFixup = ''
-      for prog in mosh-client mosh-server; do
-        wrapProgram $out/bin/''$prog --set LOCALE_ARCHIVE_2_27 "${pkgs.glibcLocales}/lib/locale/locale-archive"
-      done
-    '';
-  });
 in
 {
   # starter profile for third parties,
@@ -97,7 +84,6 @@ in
             # recently Kerberos was removed from the default openssh package
             # would be better configured via programs.ssh
             opensshWithKerberos
-            (moshWithKerberos pkgs)
 
             # any extra packages you want
           ];
