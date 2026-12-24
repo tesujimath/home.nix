@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-sandbox": {
+      "inputs": {
+        "dirge": "dirge",
+        "infra": "infra",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1798083701,
+        "narHash": "sha256-EzWxWhXwsz0xMBnWxR5zYXRWZ+qAhA/1ysDXnbsgAYY=",
+        "owner": "tesujimath",
+        "repo": "agent-sandbox.nix",
+        "rev": "c30e8b3e39578b3ef6d1833dbda2c423c75c31d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tesujimath",
+        "repo": "agent-sandbox.nix",
+        "type": "github"
+      }
+    },
     "bash-env-json": {
       "inputs": {
         "nixpkgs": [
@@ -60,6 +80,27 @@
       }
     },
     "dirge": {
+      "inputs": {
+        "nixpkgs": [
+          "agent-sandbox",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795476557,
+        "narHash": "sha256-IiEz8jB6pkn8eo53F14hJx9lAqeC/8Eb7pEQ7qBgkbA=",
+        "owner": "dirge-code",
+        "repo": "dirge",
+        "rev": "969ab37398a613ea44dc350786f7befc497466f2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dirge-code",
+        "repo": "dirge",
+        "type": "github"
+      }
+    },
+    "dirge_2": {
       "inputs": {
         "nixpkgs": [
           "tesujimath-modules",
@@ -156,6 +197,22 @@
         "type": "github"
       }
     },
+    "infra": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797996740,
+        "narHash": "sha256-27FPRjr0WKGqI4TYrTFlSdtxRKc9qphlTc4DtfIJLDQ=",
+        "ref": "refs/heads/main",
+        "rev": "a68045898f1c0ac42c1466fb0c2149f0cee47b73",
+        "revCount": 7,
+        "type": "git",
+        "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/devtools-infra.nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://datacom@datacom.ghe.com/Datacom-Smartly/devtools-infra.nix"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -177,6 +234,22 @@
       }
     },
     "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
       "locked": {
         "lastModified": 1791487292,
         "narHash": "sha256-tqM7xDEsaeK1p6VvRygeZ9LkQRpUUkbRT02BHv6hnTM=",
@@ -216,10 +289,11 @@
     },
     "root": {
       "inputs": {
+        "agent-sandbox": "agent-sandbox",
         "datacom-infra": "datacom-infra",
         "home-manager": "home-manager",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nox": "nox",
         "smartly-local": "smartly-local",
         "tesujimath-modules": "tesujimath-modules"
@@ -280,7 +354,7 @@
       "inputs": {
         "bash-env-json": "bash-env-json",
         "crit": "crit",
-        "dirge": "dirge",
+        "dirge": "dirge_2",
         "home-manager": "home-manager_2",
         "nixpkgs": [
           "nixpkgs"

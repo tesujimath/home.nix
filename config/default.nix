@@ -319,6 +319,8 @@ in
 
         smartly-local.enable = true;
 
+        agent-sandbox.enable = true;
+
         datacom = {
           dev-vpn.enable = true;
 

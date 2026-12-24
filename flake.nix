@@ -21,6 +21,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    agent-sandbox = {
+      # nixpkgs not followed, so the sandbox images stay as built and tested there
+      url = "github:tesujimath/agent-sandbox.nix";
+      # url = "/Users/simon.guest/vc/smartly/agent-sandbox.nix";
+    };
+
     nox = {
       url = "github:madsbv/nix-options-search";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -50,6 +56,7 @@
               inputs.smartly-local.homeManagerModules.default
               inputs.datacom-infra.homeManagerModules.default
               inputs.datacom-infra.homeManagerModules.tesujimath
+              inputs.agent-sandbox.homeManagerModules.default
             ];
           };
         in
